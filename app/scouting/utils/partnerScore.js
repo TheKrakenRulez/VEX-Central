@@ -1,117 +1,76 @@
 export function calculatePartnerScore(myTeam, partner, gameMode) {
-  if (!myTeam || !partner) return 0;
-  const isOverride = gameMode === "override" || partner.gameMode === "override";
+  return getPartnerScoreBreakdown(myTeam, partner, gameMode).score;
+}
 
-  if (isOverride) {
-    return calculateOverridePartnerScore(myTeam, partner);
+export function getPartnerScoreBreakdown(myTeam, partner, gameMode) {
+  if (!myTeam || !partner) {
+    return { items: [], rawTotal: 0, score: 0, capped: false };
   }
 
-  // 1. Combined Auton Performance (Max 35 points)
+  const isOverride = gameMode === "override" || partner.gameMode === "override";
   const autonConsistency = partner.hasAuton === "yes" ? (Number(partner.autonConsistency) || 0) : 0;
   const autonPoints = partner.hasAuton === "yes" ? (Number(partner.autonPoints) || 0) : 0;
   const autonScore = partner.hasAuton === "yes"
     ? (autonConsistency / 100) * (15 + Math.min(autonPoints, 20))
     : 0;
 
-  // 2. Drivetrain Speed (Max 10 points)
-  let drivetrainScore = 0;
-  if (partner.drivetrainSpeed === "fast") drivetrainScore = 10;
-  else if (partner.drivetrainSpeed === "average") drivetrainScore = 5;
-  else if (partner.drivetrainSpeed === "slow") drivetrainScore = 2.5;
+  const strategySynergy = myTeam.primaryStrategy === "offense" &&
+    (partner.primaryStrategy === "defense" || partner.primaryStrategy === "balanced") ? 15 : 0;
+  const autonGapFill = myTeam.hasAuton !== "yes" && partner.hasAuton === "yes"
+    ? (autonConsistency / 100) * 15
+    : 0;
+  const items = [{
+    label: "Auton performance",
+    points: autonScore,
+    max: 35,
+    formula: partner.hasAuton === "yes"
+      ? `${autonConsistency}% consistency × (15 + min(${autonPoints}, 20) auton points) ÷ 100`
+      : "No auton",
+  }];
 
-  // 3. Matchloader Intake (Max 10 points)
-  let matchloaderScore = 0;
-  if (partner.hasMatchloaderIntake === "yes") {
-    if (partner.matchloaderSpeed === "fast") matchloaderScore = 10;
-    else if (partner.matchloaderSpeed === "med") matchloaderScore = 7;
-    else if (partner.matchloaderSpeed === "slow") matchloaderScore = 4;
-    else matchloaderScore = 5; // Default if speed not set
+  const speedPoints = (speed, scores) => scores[speed] ?? 0;
+  const speedFormula = (speed, scores) =>
+    `${speed || "unset"} = ${speedPoints(speed, scores)} pts (fast ${scores.fast}, average ${scores.average}, slow ${scores.slow})`;
+  if (isOverride) {
+    const blockScores = { fast: 10, average: 5, slow: 2.5 };
+    const cupScores = { fast: 10, average: 5, slow: 2.5 };
+    const flippingScore = (partner.canFlipBlocks === "yes" ? 5 : 0) +
+      (partner.canFlipCups === "yes" ? 5 : 0);
+    const mobilityScore = speedPoints(partner.drivetrainSpeed, { fast: 10, average: 6, slow: 3 });
+    items.push(
+      { label: "Block scoring speed", points: speedPoints(partner.blockScoringSpeed, blockScores), max: 10, formula: speedFormula(partner.blockScoringSpeed, blockScores) },
+      { label: "Cup scoring speed", points: speedPoints(partner.cupScoringSpeed, cupScores), max: 10, formula: speedFormula(partner.cupScoringSpeed, cupScores) },
+      { label: "Flipping capabilities", points: flippingScore, max: 10, formula: `${partner.canFlipBlocks === "yes" ? "5 block" : "0 block"} + ${partner.canFlipCups === "yes" ? "5 cup" : "0 cup"} flip points` },
+      { label: "Toggle ability", points: partner.hasToggleAbility === "yes" ? 10 : 0, max: 10, formula: partner.hasToggleAbility === "yes" ? "Toggle available" : "No toggle" },
+      { label: "Drivetrain speed", points: mobilityScore, max: 10, formula: speedFormula(partner.drivetrainSpeed, { fast: 10, average: 6, slow: 3 }) },
+      { label: "Strategy synergy", points: strategySynergy, max: 15, formula: strategySynergy ? "Your offense + partner defense/balanced" : "No qualifying strategy pairing" },
+      { label: "Auton gap-fill", points: autonGapFill, max: 15, formula: autonGapFill ? `${autonConsistency}% consistency × 15 ÷ 100` : "Only awarded when your team has no auton" },
+    );
+  } else {
+    let matchloaderScore = 0;
+    if (partner.hasMatchloaderIntake === "yes") {
+      matchloaderScore = speedPoints(partner.matchloaderSpeed, { fast: 10, med: 7, slow: 4 }) || 5;
+    }
+    const parkingScore = (partner.singleParking === "yes" ? 5 : 0) +
+      (partner.doubleParking === "yes" ? 5 : 0);
+    items.push(
+      { label: "Drivetrain speed", points: speedPoints(partner.drivetrainSpeed, { fast: 10, average: 5, slow: 2.5 }), max: 10, formula: speedFormula(partner.drivetrainSpeed, { fast: 10, average: 5, slow: 2.5 }) },
+      { label: "Matchloader intake", points: matchloaderScore, max: 10, formula: partner.hasMatchloaderIntake === "yes" ? `${partner.matchloaderSpeed || "default"} speed = ${matchloaderScore} pts (fast 10, med 7, slow 4, default 5)` : "No matchloader intake" },
+      { label: "De-scoring", points: partner.deScoring === "yes" ? 10 : 0, max: 10, formula: partner.deScoring === "yes" ? "De-scoring available" : "No de-scoring" },
+      { label: "End-game parking", points: parkingScore, max: 10, formula: `${partner.singleParking === "yes" ? "5 single" : "0 single"} + ${partner.doubleParking === "yes" ? "5 double" : "0 double"} parking points` },
+      { label: "Scoring speed", points: speedPoints(partner.scoringSpeed, { fast: 10, average: 5, slow: 2.5 }), max: 10, formula: speedFormula(partner.scoringSpeed, { fast: 10, average: 5, slow: 2.5 }) },
+      { label: "Strategy synergy", points: strategySynergy, max: 15, formula: strategySynergy ? "Your offense + partner defense/balanced" : "No qualifying strategy pairing" },
+      { label: "Auton gap-fill", points: autonGapFill, max: 15, formula: autonGapFill ? `${autonConsistency}% consistency × 15 ÷ 100` : "Only awarded when your team has no auton" },
+    );
   }
 
-  // 4. De-Scoring (Max 10 points)
-  const deScoringScore = partner.deScoring === "yes" ? 10 : 0;
-
-  // 5. End-Game Parking (Max 10 points)
-  let parkingScore = 0;
-  if (partner.singleParking === "yes") parkingScore += 5;
-  if (partner.doubleParking === "yes") parkingScore += 5;
-
-  // 6. Scoring Speed (Max 10 points)
-  let scoringSpeedScore = 0;
-  if (partner.scoringSpeed === "fast") scoringSpeedScore = 10;
-  else if (partner.scoringSpeed === "average") scoringSpeedScore = 5;
-  else if (partner.scoringSpeed === "slow") scoringSpeedScore = 2.5;
-
-  // Strategy Synergy (Max 15 points)
-  let strategySynergy = 0;
-  if (myTeam.primaryStrategy === "offense" && (partner.primaryStrategy === "defense" || partner.primaryStrategy === "balanced")) {
-    strategySynergy = 15;
-  }
-
-  // Auton Gap-Fill (Max 15 points)
-  let autonGapFill = 0;
-  if (myTeam.hasAuton !== "yes" && partner.hasAuton === "yes") {
-    autonGapFill = (autonConsistency / 100) * 15;
-  }
-
-  // Total Score (Capped at 100)
-  let total = autonScore + drivetrainScore + matchloaderScore + deScoringScore + parkingScore + scoringSpeedScore + strategySynergy + autonGapFill;
-  total = Math.min(100, total);
-
-  return Math.round(total * 10) / 10;
+  const rawTotal = items.reduce((total, item) => total + item.points, 0);
+  const score = Math.round(Math.min(100, rawTotal) * 10) / 10;
+  return { items, rawTotal, score, capped: rawTotal > 100 };
 }
 
 export function calculateOverridePartnerScore(myTeam, partner) {
-  if (!myTeam || !partner) return 0;
-
-  // 1. Combined Auton Performance (Max 35 points)
-  const autonConsistency = partner.hasAuton === "yes" ? (Number(partner.autonConsistency) || 0) : 0;
-  const autonPoints = partner.hasAuton === "yes" ? (Number(partner.autonPoints) || 0) : 0;
-  const autonScore = partner.hasAuton === "yes"
-    ? (autonConsistency / 100) * (15 + Math.min(autonPoints, 20))
-    : 0;
-
-  // 2. Block & Cup Scoring Speed (Max 20 points: 10 for Blocks, 10 for Cups)
-  let blockScoringScore = 0;
-  if (partner.blockScoringSpeed === "fast") blockScoringScore = 10;
-  else if (partner.blockScoringSpeed === "average") blockScoringScore = 5;
-  else if (partner.blockScoringSpeed === "slow") blockScoringScore = 2.5;
-
-  let cupScoringScore = 0;
-  if (partner.cupScoringSpeed === "fast") cupScoringScore = 10;
-  else if (partner.cupScoringSpeed === "average") cupScoringScore = 5;
-  else if (partner.cupScoringSpeed === "slow") cupScoringScore = 2.5;
-
-  // 3. Flipping Capabilities (Max 10 points)
-  let flippingScore = 0;
-  if (partner.canFlipBlocks === "yes") flippingScore += 5;
-  if (partner.canFlipCups === "yes") flippingScore += 5;
-
-  // 4. Toggle Ability (Max 10 points)
-  const toggleScore = partner.hasToggleAbility === "yes" ? 10 : 0;
-
-  // 5. Drivetrain Speed (Max 10 points)
-  let mobilityScore = 0;
-  if (partner.drivetrainSpeed === "fast") mobilityScore += 10;
-  else if (partner.drivetrainSpeed === "average") mobilityScore += 6;
-  else if (partner.drivetrainSpeed === "slow") mobilityScore += 3;
-
-  // 6. Strategy Synergy (Max 15 points)
-  let strategySynergy = 0;
-  if (myTeam.primaryStrategy === "offense" && (partner.primaryStrategy === "defense" || partner.primaryStrategy === "balanced")) {
-    strategySynergy = 15;
-  }
-
-  // Auton Gap-Fill (Max 15 points)
-  let autonGapFill = 0;
-  if (myTeam.hasAuton !== "yes" && partner.hasAuton === "yes") {
-    autonGapFill = (autonConsistency / 100) * 15;
-  }
-
-  let total = autonScore + blockScoringScore + cupScoringScore + flippingScore + toggleScore + mobilityScore + strategySynergy + autonGapFill;
-  total = Math.min(100, total);
-
-  return Math.round(total * 10) / 10;
+  return getPartnerScoreBreakdown(myTeam, partner, "override").score;
 }
 
 export function generateCoachComment(myTeam, partner, gameMode) {
@@ -128,7 +87,7 @@ export function generateCoachComment(myTeam, partner, gameMode) {
   if (myTeam.hasAuton !== "yes" && partner.hasAuton === "yes") {
     comments.push(`Pick this team to cover your autonomous weaknesses (they have a consistent ${partner.autonConsistency || 0}% auton routine scoring ${partner.autonPoints || 0} pts).`);
   } else if (myTeam.hasAuton === "yes" && partner.hasAuton === "yes") {
-    comments.push(`Excellent auton pairing - both alliances can coordinate autonomous routines for maximum prefix bonus.`);
+    comments.push(`Excellent auton pairing - both alliances can coordinate autonomous routines for maximum auton bonus.`);
   }
 
   // Drivetrain Speed reasons

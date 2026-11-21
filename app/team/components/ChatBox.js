@@ -282,7 +282,7 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
               <span className="text-xs font-mono text-slate-500 mb-1 px-1">
                 {isMe ? "You" : msg.senderName}
               </span>
-              <div className={`max-w-[85%] md:max-w-[70%] p-3 rounded-2xl ${isMe ? "bg-emerald-600 text-white rounded-tr-none" : "bg-slate-800 text-slate-200 rounded-tl-none"}`}>
+              <div className={`max-w-[85%] md:max-w-[70%] p-3 rounded-2xl ${isMe ? "bg-cyan-600 text-white rounded-tr-none" : "bg-slate-800 text-slate-200 rounded-tl-none"}`}>
                 
                 {/* Text Message */}
                 {msg.text && <p className="whitespace-pre-wrap font-sans text-sm">{msg.text}</p>}
@@ -323,17 +323,17 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
                           <button
                             key={idx}
                             onClick={() => handleVote(msg.id, msg.poll, idx)}
-                            className={`relative w-full text-left overflow-hidden rounded-lg border transition-all ${hasVoted ? 'border-emerald-300 bg-emerald-900/50' : 'border-black/20 bg-black/10 hover:bg-black/20'}`}
+                            className={`relative w-full text-left overflow-hidden rounded-lg border transition-all ${hasVoted ? 'border-cyan-300 bg-cyan-900/50' : 'border-black/20 bg-black/10 hover:bg-black/20'}`}
                           >
                             {/* Progress Bar Background */}
                             <div 
-                              className={`absolute inset-0 opacity-20 ${isMe ? 'bg-black' : 'bg-emerald-500'}`} 
+                              className={`absolute inset-0 opacity-20 ${isMe ? 'bg-black' : 'bg-cyan-500'}`}
                               style={{ width: `${percent}%` }}
                             />
                             
                             <div className="relative p-2 text-sm flex justify-between z-10">
                               <div className="flex items-center gap-2">
-                                <div className={`w-3 h-3 rounded ${msg.poll.isMultiSelect ? 'rounded-sm' : 'rounded-full'} border flex items-center justify-center ${hasVoted ? 'border-emerald-400 bg-emerald-400' : 'border-slate-400'}`}>
+                                <div className={`w-3 h-3 rounded ${msg.poll.isMultiSelect ? 'rounded-sm' : 'rounded-full'} border flex items-center justify-center ${hasVoted ? 'border-cyan-400 bg-cyan-400' : 'border-slate-400'}`}>
                                   {hasVoted && <div className="w-1.5 h-1.5 bg-slate-900 rounded-sm" />}
                                 </div>
                                 <span>{opt}</span>
@@ -358,8 +358,8 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
                         onClick={() => handleToggleTask(msg.id, msg.task)}
                         className={`flex-shrink-0 w-5 h-5 rounded border-2 flex items-center justify-center mt-0.5 transition-all ${
                           msg.task.completed
-                            ? "bg-emerald-500 border-emerald-500"
-                            : "border-slate-500 hover:border-emerald-400"
+                            ? "bg-cyan-500 border-cyan-500"
+                            : "border-slate-500 hover:border-cyan-400"
                         }`}
                       >
                         {msg.task.completed && <span className="text-sm">✓</span>}
@@ -372,7 +372,7 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
                           👤 Assigned to: {msg.task.assignedToName}
                         </p>
                         {msg.task.completed && msg.task.completedBy && (
-                          <p className="text-[10px] text-emerald-400 mt-1">
+                          <p className="text-[10px] text-cyan-400 mt-1">
                             ✓ Completed by {msg.task.completedBy}
                           </p>
                         )}
@@ -386,12 +386,12 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
                   <div className="mt-2 w-full min-w-[280px] md:min-w-[380px] bg-slate-950/80 rounded-xl p-3 border border-slate-700">
                     <div className="flex items-center gap-2 mb-2">
                       <span className="text-lg">💾</span>
-                      <span className="font-mono text-xs font-bold text-emerald-400">{msg.codeShare.scriptName}</span>
+                      <span className="font-mono text-xs font-bold text-cyan-400">{msg.codeShare.scriptName}</span>
                       <span className="text-[9px] bg-slate-800/80 px-2 py-0.5 rounded text-slate-400">
                         {msg.codeShare.gameMode === "override" ? "Override" : "Push Back"}
                       </span>
                     </div>
-                    <pre className="bg-slate-950 border border-slate-700/50 rounded p-2 text-[11px] text-emerald-400 overflow-x-auto max-h-[200px]">
+                    <pre className="bg-slate-950 border border-slate-700/50 rounded p-2 text-[11px] text-cyan-400 overflow-x-auto max-h-[200px]">
                       <code>{msg.codeShare.code}</code>
                     </pre>
                     <p className="text-[10px] text-slate-400 mt-2">Alliance: {msg.codeShare.alliance?.toUpperCase()}</p>
@@ -409,7 +409,7 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
       {showPollForm && (
         <div className="bg-slate-900 border-t border-slate-800 p-4">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="font-bold font-mono text-emerald-400">Create Poll</h3>
+            <h3 className="font-bold font-mono text-cyan-400">Create Poll</h3>
             <button onClick={() => setShowPollForm(false)} className="text-slate-500 hover:text-white">✕</button>
           </div>
           <form onSubmit={handleCreatePoll} className="space-y-3">
@@ -419,7 +419,7 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
               required
               value={pollQuestion}
               onChange={e => setPollQuestion(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-white focus:outline-none focus:border-emerald-500 text-sm"
+              className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-white focus:outline-none focus:border-cyan-500 text-sm"
             />
             {pollOptions.map((opt, i) => (
               <div key={i} className="flex gap-2">
@@ -432,7 +432,7 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
                     newOpts[i] = e.target.value;
                     setPollOptions(newOpts);
                   }}
-                  className="flex-1 bg-slate-950 border border-slate-800 rounded p-2 text-white focus:outline-none focus:border-emerald-500 text-sm"
+                  className="flex-1 bg-slate-950 border border-slate-800 rounded p-2 text-white focus:outline-none focus:border-cyan-500 text-sm"
                 />
                 {pollOptions.length > 2 && (
                   <button 
@@ -448,7 +448,7 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
             <button 
               type="button" 
               onClick={() => setPollOptions([...pollOptions, ""])}
-              className="text-emerald-500 text-xs font-mono font-bold hover:underline"
+              className="text-cyan-500 text-xs font-mono font-bold hover:underline"
             >
               + Add Option
             </button>
@@ -458,11 +458,11 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
                   type="checkbox" 
                   checked={isMultiSelect} 
                   onChange={e => setIsMultiSelect(e.target.checked)} 
-                  className="w-4 h-4 accent-emerald-500"
+                  className="w-4 h-4 accent-cyan-500"
                 />
                 Allow Multiple Choices
               </label>
-              <button type="submit" className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded font-bold text-sm transition-colors">
+              <button type="submit" className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded font-bold text-sm transition-colors">
                 Send Poll
               </button>
             </div>
@@ -474,7 +474,7 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
       {showTaskForm && (
         <div className="bg-slate-900 border-t border-slate-800 p-4">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="font-bold font-mono text-emerald-400">✓ Create Task</h3>
+            <h3 className="font-bold font-mono text-cyan-400">✓ Create Task</h3>
             <button onClick={() => setShowTaskForm(false)} className="text-slate-500 hover:text-white">✕</button>
           </div>
           <form onSubmit={handleCreateTask} className="space-y-3">
@@ -484,12 +484,12 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
               required
               value={taskTitle}
               onChange={e => setTaskTitle(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-white focus:outline-none focus:border-emerald-500 text-sm"
+              className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-white focus:outline-none focus:border-cyan-500 text-sm"
             />
             <select
               value={assignedTo}
               onChange={e => setAssignedTo(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-white focus:outline-none focus:border-emerald-500 text-sm"
+              className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-white focus:outline-none focus:border-cyan-500 text-sm"
             >
               <option value={user.uid}>{user.displayName} (You)</option>
               {team.members?.filter(m => m.uid !== user.uid).map(member => (
@@ -498,7 +498,7 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
             </select>
             <button 
               type="submit" 
-              className="w-full px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded font-bold text-sm transition-colors"
+              className="w-full px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded font-bold text-sm transition-colors"
             >
               Create Task
             </button>
@@ -510,7 +510,7 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
       {showCodeShare && (
         <div className="bg-slate-900 border-t border-slate-800 p-4">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="font-bold font-mono text-emerald-400">💾 Share Auton Code</h3>
+            <h3 className="font-bold font-mono text-cyan-400">💾 Share Auton Code</h3>
             <button onClick={() => setShowCodeShare(false)} className="text-slate-500 hover:text-white">✕</button>
           </div>
           <form onSubmit={handleShareCode} className="space-y-3">
@@ -520,7 +520,7 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
                 const script = savedScripts.find(s => s.id === e.target.value);
                 setSelectedScript(script);
               }}
-              className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-white focus:outline-none focus:border-emerald-500 text-sm"
+              className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-white focus:outline-none focus:border-cyan-500 text-sm"
             >
               <option value="">Select a saved script...</option>
               {savedScripts.map(script => (
@@ -531,7 +531,7 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
             </select>
             {selectedScript && (
               <div className="bg-slate-950 border border-slate-700 rounded p-2 max-h-[150px] overflow-auto">
-                <pre className="text-[10px] text-emerald-400">
+                <pre className="text-[10px] text-cyan-400">
                   <code>{selectedScript.code}</code>
                 </pre>
               </div>
@@ -539,7 +539,7 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
             <button 
               type="submit" 
               disabled={!selectedScript}
-              className="w-full px-4 py-2 bg-emerald-600 disabled:opacity-50 hover:bg-emerald-500 text-white rounded font-bold text-sm transition-colors"
+              className="w-full px-4 py-2 bg-cyan-600 disabled:opacity-50 hover:bg-cyan-500 text-white rounded font-bold text-sm transition-colors"
             >
               Share Code
             </button>
@@ -555,7 +555,7 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
               <button
                 type="button"
                 onClick={() => setShowPollForm(!showPollForm)}
-                className="rounded-lg px-2.5 py-2 text-xs font-mono text-slate-300 hover:bg-slate-800 hover:text-emerald-400"
+                className="rounded-lg px-2.5 py-2 text-xs font-mono text-slate-300 hover:bg-slate-800 hover:text-cyan-400"
                 title="Create Poll"
               >
                 📊 Poll
@@ -563,7 +563,7 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
               <button
                 type="button"
                 onClick={() => setShowTaskForm(!showTaskForm)}
-                className="rounded-lg px-2.5 py-2 text-xs font-mono text-slate-300 hover:bg-slate-800 hover:text-emerald-400"
+                className="rounded-lg px-2.5 py-2 text-xs font-mono text-slate-300 hover:bg-slate-800 hover:text-cyan-400"
                 title="Create Task"
               >
                 ✓ Task
@@ -572,12 +572,12 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
                 type="button"
                 onClick={() => setShowCodeShare(!showCodeShare)}
                 disabled={savedScripts.length === 0}
-                className="rounded-lg px-2.5 py-2 text-xs font-mono text-slate-300 hover:bg-slate-800 hover:text-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-lg px-2.5 py-2 text-xs font-mono text-slate-300 hover:bg-slate-800 hover:text-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
                 title="Share Code"
               >
                 💾 Code
               </button>
-              <label className="cursor-pointer rounded-lg px-2.5 py-2 text-xs font-mono text-slate-300 hover:bg-slate-800 hover:text-emerald-400" title="Upload Image">
+              <label className="cursor-pointer rounded-lg px-2.5 py-2 text-xs font-mono text-slate-300 hover:bg-slate-800 hover:text-cyan-400" title="Upload Image">
                 🖼️ Image
                 <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
               </label>
@@ -586,7 +586,7 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
           <button
             type="button"
             onClick={() => setShowCameraModal(true)}
-            className="rounded-lg px-2.5 py-2 text-xs font-mono text-slate-300 hover:bg-slate-800 hover:text-emerald-400"
+            className="rounded-lg px-2.5 py-2 text-xs font-mono text-slate-300 hover:bg-slate-800 hover:text-cyan-400"
             title="Take Photo"
           >
             📸 Take Photo
@@ -599,12 +599,12 @@ export default function ChatBox({ team, user, savedScripts = [] }) {
             value={newMessage}
             onChange={(e) => setNewMessage(e.target.value)}
             placeholder="Type a message..."
-            className="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500"
+            className="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500"
           />
           <button
             type="submit"
             disabled={!newMessage.trim()}
-            className="px-6 py-2.5 bg-emerald-600 disabled:opacity-50 hover:bg-emerald-500 text-white font-bold rounded-lg transition-colors"
+            className="px-6 py-2.5 bg-cyan-600 disabled:opacity-50 hover:bg-cyan-500 text-white font-bold rounded-lg transition-colors"
           >
             Send
           </button>

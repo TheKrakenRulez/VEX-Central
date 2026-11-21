@@ -57,7 +57,7 @@ function NavBar() {
           data-tour="nav-simulator"
           onClick={() => window.dispatchEvent(new CustomEvent("vex-tour:navigate", { detail: { destination: "simulator" } }))}
           aria-current={isCurrentSection("/simulator") ? "page" : undefined}
-          className={`rounded-md px-2.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider transition-colors ${
+          className={`rounded-xl px-2.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider transition-colors ${
             isCurrentSection("/simulator")
               ? "bg-red-500/10 text-red-300 ring-1 ring-red-400/40"
               : "text-slate-400 hover:text-red-400"
@@ -73,7 +73,7 @@ function NavBar() {
           data-tour="nav-scouting"
           onClick={() => window.dispatchEvent(new CustomEvent("vex-tour:navigate", { detail: { destination: "scouting" } }))}
           aria-current={isCurrentSection("/scouting") ? "page" : undefined}
-          className={`rounded-md px-2.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider transition-colors ${
+          className={`rounded-xl px-2.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider transition-colors ${
             isCurrentSection("/scouting")
               ? "bg-blue-500/10 text-blue-300 ring-1 ring-blue-400/40"
               : "text-slate-400 hover:text-blue-400"
@@ -89,10 +89,10 @@ function NavBar() {
         data-tour="nav-team"
         onClick={() => window.dispatchEvent(new CustomEvent("vex-tour:navigate", { detail: { destination: "team" } }))}
         aria-current={isCurrentSection("/team") ? "page" : undefined}
-        className={`rounded-md px-2.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider transition-colors ${
+        className={`rounded-xl px-2.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider transition-colors ${
           isCurrentSection("/team")
-            ? "bg-emerald-500/10 text-emerald-300 ring-1 ring-emerald-400/40"
-            : "text-slate-400 hover:text-emerald-400"
+            ? "bg-cyan-500/10 text-cyan-300 ring-1 ring-cyan-400/40"
+            : "text-slate-400 hover:text-cyan-400"
         }`}
         >
           Team Workspace

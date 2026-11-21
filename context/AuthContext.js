@@ -47,7 +47,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(hasFirebaseConfig ? undefined : null); // undefined = loading, null = signed out
   const [profile, setProfile] = useState(hasFirebaseConfig ? undefined : null); // undefined = loading, null = needs onboarding
   const [authError, setAuthError] = useState(
-    hasFirebaseConfig ? null : "Firebase configuration is missing or invalid. Please set the NEXT_PUBLIC_FIREBASE_* environment variables and redeploy."
+    hasFirebaseConfig ? null : "Firebase configuration is missing or invalid. Set NEXT_PUBLIC_FIREBASE_API_KEY, NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN, NEXT_PUBLIC_FIREBASE_PROJECT_ID, and NEXT_PUBLIC_FIREBASE_APP_ID, then redeploy."
   );
 
   useEffect(() => {

@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { calculatePartnerScore, generateCoachComment } from "../utils/partnerScore";
+import { getPartnerScoreBreakdown, generateCoachComment } from "../utils/partnerScore";
 
 export default function AllianceRecommendations({ myTeam, allTeams, gameMode = "push_back", showTourExample = false }) {
   const [showScoringDetails, setShowScoringDetails] = useState(false);
   const [expandedDesc, setExpandedDesc] = useState({});
+  const [expandedScoreBreakdown, setExpandedScoreBreakdown] = useState({});
   const isOverride = gameMode === "override";
 
   const [filters, setFilters] = useState({
@@ -53,11 +54,15 @@ export default function AllianceRecommendations({ myTeam, allTeams, gameMode = "
   });
 
   // Calculate scores and sort
-  const scoredCandidates = filteredCandidates.map((team) => ({
-    team,
-    score: calculatePartnerScore(myTeam, team, gameMode),
-    coachComment: generateCoachComment(myTeam, team, gameMode),
-  }));
+  const scoredCandidates = filteredCandidates.map((team) => {
+    const scoreBreakdown = getPartnerScoreBreakdown(myTeam, team, gameMode);
+    return {
+      team,
+      score: scoreBreakdown.score,
+      scoreBreakdown,
+      coachComment: generateCoachComment(myTeam, team, gameMode),
+    };
+  });
 
   scoredCandidates.sort((a, b) => b.score - a.score);
 
@@ -180,7 +185,7 @@ export default function AllianceRecommendations({ myTeam, allTeams, gameMode = "
                   <span>6. Drivetrain Speed</span>
                   <span className="text-purple-400">Max 10 pts</span>
                 </div>
-                <p className="text-slate-500 text-[11px]">Fast (10 pts), Average (5 pts), Slow (2.5 pts)</p>
+                <p className="text-slate-500 text-[11px]">Fast (10 pts), Average (6 pts), Slow (3 pts)</p>
               </div>
 
               <div className="p-3 bg-slate-900/40 border border-slate-800/50 rounded-lg">
@@ -311,7 +316,7 @@ export default function AllianceRecommendations({ myTeam, allTeams, gameMode = "
             </div>
           ) : (
             <div className="space-y-6">
-              {topRecommendations.map(({ team, score, coachComment }, index) => (
+              {topRecommendations.map(({ team, score, scoreBreakdown, coachComment }, index) => (
                 <div
                   key={team.id}
                   data-tour={team.isTourExample ? "match-scout-example" : undefined}
@@ -334,6 +339,49 @@ export default function AllianceRecommendations({ myTeam, allTeams, gameMode = "
                     <div className="text-[10px] font-mono text-slate-500 uppercase tracking-widest mt-1">
                       Partner Score
                     </div>
+                    <button
+                      type="button"
+                      aria-expanded={Boolean(expandedScoreBreakdown[team.id])}
+                      aria-controls={`score-breakdown-${team.id}`}
+                      onClick={() => setExpandedScoreBreakdown((current) => ({
+                        ...current,
+                        [team.id]: !current[team.id],
+                      }))}
+                      className="mt-2 text-[10px] font-mono font-bold uppercase tracking-wide text-cyan-300 hover:text-cyan-200"
+                    >
+                      {expandedScoreBreakdown[team.id] ? "▲ Hide Score Breakdown" : "▼ Score Breakdown"}
+                    </button>
+                    {expandedScoreBreakdown[team.id] && (
+                      <div
+                        id={`score-breakdown-${team.id}`}
+                        className="mt-3 w-full rounded-lg border border-slate-700 bg-slate-950/80 p-3 text-left"
+                      >
+                        <div className="mb-2 flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-wide">
+                          <span className="text-slate-400">Weighted contributions</span>
+                          <span className="text-white">{scoreBreakdown.rawTotal.toFixed(1)} raw / 100</span>
+                        </div>
+                        <ul className="space-y-2">
+                          {scoreBreakdown.items.map((item) => (
+                            <li key={item.label} className="border-t border-slate-800 pt-2">
+                              <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+                                <span className="text-slate-300">{item.label}</span>
+                                <span className="shrink-0 font-bold text-cyan-300">
+                                  {item.points.toFixed(1)} / {item.max}
+                                </span>
+                              </div>
+                              <p className="mt-1 text-left text-[10px] leading-relaxed text-slate-500">
+                                {item.formula}
+                              </p>
+                            </li>
+                          ))}
+                        </ul>
+                        {scoreBreakdown.capped && (
+                          <p className="mt-2 border-t border-slate-800 pt-2 text-[10px] font-mono text-amber-300">
+                            Raw total is capped at 100 for the displayed score.
+                          </p>
+                        )}
+                      </div>
+                    )}
                     <div className="w-full border-t border-slate-800/80 my-3" />
                     <div className="text-center">
                       <span className="text-base font-black font-mono text-white">Team {team.teamNumber}</span>

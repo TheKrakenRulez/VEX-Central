@@ -95,7 +95,7 @@ export default function TeamWorkspacePage({ params }) {
   if (loading) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center">
-        <div className="text-emerald-500 font-mono animate-pulse">Loading Workspace...</div>
+        <div className="text-cyan-500 font-mono animate-pulse">Loading Workspace...</div>
       </div>
     );
   }
@@ -108,7 +108,7 @@ export default function TeamWorkspacePage({ params }) {
     <div className="mx-auto flex h-[calc(100dvh-80px)] w-full max-w-6xl flex-col overflow-hidden p-4 md:p-8">
       <div className="mb-4 flex shrink-0 flex-col justify-between gap-4 md:mb-6 md:flex-row md:items-end">
         <div>
-          <Link href="/team" className="text-emerald-500 font-mono text-sm hover:underline mb-2 inline-block">
+          <Link href="/team" className="text-cyan-500 font-mono text-sm hover:underline mb-2 inline-block">
             ← Back to Teams
           </Link>
           <div className="flex items-center gap-4">
@@ -124,6 +124,12 @@ export default function TeamWorkspacePage({ params }) {
           <div className="text-sm font-mono text-slate-400 px-3">
             👥 {team.members?.length || 0}
           </div>
+          <Link
+            href={`/team/${teamId}/calendar`}
+            className="rounded-md bg-blue-600/15 px-3 py-1.5 font-mono text-xs font-bold text-blue-300 transition-colors hover:bg-blue-600/30"
+          >
+            📅 Calendar
+          </Link>
           <button
             type="button"
             data-tour="workspace-pinned-toggle"
@@ -131,8 +137,8 @@ export default function TeamWorkspacePage({ params }) {
             onClick={() => setShowPinnedResources((shown) => !shown)}
             className={`rounded-md px-3 py-1.5 font-mono text-xs font-bold transition-colors ${
               showPinnedResources
-                ? "bg-emerald-600 text-white"
-                : "bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white"
+                ? "bg-cyan-600 text-white"
+                : "bg-cyan-600/20 text-cyan-400 hover:bg-cyan-600 hover:text-white"
             }`}
           >
             📌 {showPinnedResources ? "Hide Pinned Resources" : "Pinned Resources"}
@@ -142,7 +148,7 @@ export default function TeamWorkspacePage({ params }) {
               <div className="w-px h-6 bg-slate-800"></div>
               <button 
                 onClick={() => setShowManageModal(true)}
-                className="bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white px-3 py-1.5 rounded-md font-mono text-sm transition-colors flex items-center gap-2"
+                className="bg-cyan-600/20 text-cyan-400 hover:bg-cyan-600 hover:text-white px-3 py-1.5 rounded-md font-mono text-sm transition-colors flex items-center gap-2"
               >
                 ⚙️ Manage
               </button>

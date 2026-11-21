@@ -145,7 +145,7 @@ export default function CameraModal({ isOpen, onClose, onCapture }) {
           ) : cameraError ? (
             <div className="p-6 text-center space-y-3">
               <p className="text-slate-400 font-mono text-xs">{cameraError}</p>
-              <label className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-mono font-bold px-4 py-2 rounded-lg cursor-pointer transition-colors">
+              <label className="inline-flex items-center gap-2 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-mono font-bold px-4 py-2 rounded-lg cursor-pointer transition-colors">
                 <span>📷</span> Take Photo / Select File
                 <input
                   type="file"
@@ -203,7 +203,7 @@ export default function CameraModal({ isOpen, onClose, onCapture }) {
               </button>
               <button
                 onClick={handleConfirm}
-                className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs py-2.5 rounded-xl font-bold shadow-lg transition-colors flex items-center justify-center gap-2"
+                className="flex-1 bg-cyan-600 hover:bg-cyan-500 text-white font-mono text-xs py-2.5 rounded-xl font-bold shadow-lg transition-colors flex items-center justify-center gap-2"
               >
                 <span>✓</span> Use Photo
               </button>
@@ -219,7 +219,7 @@ export default function CameraModal({ isOpen, onClose, onCapture }) {
               <button
                 onClick={takeSnap}
                 disabled={loading}
-                className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs py-2.5 rounded-xl font-bold shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50"
+                className="flex-1 bg-cyan-600 hover:bg-cyan-500 text-white font-mono text-xs py-2.5 rounded-xl font-bold shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50"
               >
                 <span>📸</span> Snap Photo
               </button>

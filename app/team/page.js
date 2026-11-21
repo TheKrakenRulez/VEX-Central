@@ -172,7 +172,7 @@ export default function TeamHubPage() {
   if (loading) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center">
-        <div className="text-emerald-500 font-mono animate-pulse">Loading Teams...</div>
+        <div className="text-cyan-500 font-mono animate-pulse">Loading Teams...</div>
       </div>
     );
   }
@@ -205,7 +205,7 @@ export default function TeamHubPage() {
           <button 
             onClick={openCreateTeam}
             data-tour="team-create"
-            className="px-6 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold rounded shadow-lg shadow-emerald-500/20 transition-all"
+            className="px-6 py-2 bg-cyan-600 hover:bg-cyan-500 text-white font-mono font-bold rounded shadow-lg shadow-cyan-500/20 transition-all"
           >
             Create Team
           </button>
@@ -232,7 +232,7 @@ export default function TeamHubPage() {
             <Link 
               key={team.id}
               href={`/team/${team.id}`}
-              className="bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-6 transition-all hover:bg-slate-800/50 block group"
+              className="bg-slate-900 border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-6 transition-all hover:bg-slate-800/50 block group"
             >
               <div className="flex items-center gap-4 mb-4">
                 {team.teamImage ? (
@@ -243,12 +243,12 @@ export default function TeamHubPage() {
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors leading-tight">{team.name}</h3>
+                  <h3 className="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors leading-tight">{team.name}</h3>
                   <p className="text-slate-400 text-xs mt-2 font-mono">
                     👥 {team.members?.length || 0} {team.members?.length === 1 ? "Member" : "Members"}
                   </p>
                 </div>
-                <span className="text-slate-500 transition-all group-hover:translate-x-1 group-hover:text-emerald-400">→</span>
+                <span className="text-slate-500 transition-all group-hover:translate-x-1 group-hover:text-cyan-400">→</span>
               </div>
             </Link>
           ))}
@@ -275,7 +275,7 @@ export default function TeamHubPage() {
                       window.dispatchEvent(new Event("vex-tour:team-name-entered"));
                     }
                   }}
-                  className="w-full bg-slate-950 border border-slate-700 rounded px-4 py-3 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-950 border border-slate-700 rounded px-4 py-3 text-white focus:outline-none focus:border-cyan-500"
                   placeholder="e.g., VEX 3197A"
                 />
               </div>
@@ -290,7 +290,7 @@ export default function TeamHubPage() {
                 <button 
                   type="submit"
                   data-tour="team-submit"
-                  className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded font-mono transition-colors"
+                  className="flex-1 bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-2 rounded font-mono transition-colors"
                 >
                   Create
                 </button>
@@ -315,7 +315,7 @@ export default function TeamHubPage() {
                   maxLength={6}
                   value={joinCode}
                   onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-                  className="w-full bg-slate-950 border border-slate-700 rounded px-4 py-3 text-white focus:outline-none focus:border-emerald-500 uppercase tracking-widest text-center text-xl font-bold"
+                  className="w-full bg-slate-950 border border-slate-700 rounded px-4 py-3 text-white focus:outline-none focus:border-cyan-500 uppercase tracking-widest text-center text-xl font-bold"
                   placeholder="XXXXXX"
                 />
                 {joinError && <p className="text-red-400 text-sm mt-2 font-mono">{joinError}</p>}

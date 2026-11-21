@@ -72,7 +72,7 @@ export default function PinnedResources({ teamId, user, onClose }) {
       {/* Quick Launch Simulator */}
       <Link
         href="/simulator"
-        className="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-mono text-xs font-bold py-2.5 px-3 rounded-xl shadow-lg flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-[0.98]"
+        className="w-full bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-mono text-xs font-bold py-2.5 px-3 rounded-xl shadow-lg flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-[0.98]"
       >
         <span>🤖</span> Open Simulator
       </Link>
@@ -84,7 +84,7 @@ export default function PinnedResources({ teamId, user, onClose }) {
           {!editing ? (
             <button
               onClick={() => setEditing(true)}
-              className="text-[11px] font-mono text-emerald-400 hover:text-emerald-300 transition-colors"
+              className="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 transition-colors"
             >
               ✏️ Edit
             </button>
@@ -92,7 +92,7 @@ export default function PinnedResources({ teamId, user, onClose }) {
             <button
               onClick={handleSaveNotes}
               disabled={saving}
-              className="text-[11px] font-mono bg-emerald-600 hover:bg-emerald-500 text-white px-2 py-0.5 rounded transition-colors disabled:opacity-50"
+              className="text-[11px] font-mono bg-cyan-600 hover:bg-cyan-500 text-white px-2 py-0.5 rounded transition-colors disabled:opacity-50"
             >
               {saving ? "Saving..." : "Save"}
             </button>
@@ -104,7 +104,7 @@ export default function PinnedResources({ teamId, user, onClose }) {
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Write team strategy notes, autonomous routine ideas, or goal priorities here..."
-            className="w-full h-32 bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs font-mono text-slate-200 focus:outline-none focus:border-emerald-500 resize-none"
+            className="w-full h-32 bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs font-mono text-slate-200 focus:outline-none focus:border-cyan-500 resize-none"
           />
         ) : (
           <p className="text-xs text-slate-300 font-sans leading-relaxed whitespace-pre-wrap min-h-[60px] italic">
@@ -121,14 +121,14 @@ export default function PinnedResources({ teamId, user, onClose }) {
             href="https://www.vexrobotics.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-slate-300 hover:text-emerald-400 bg-slate-950/40 border border-slate-800/60 rounded-lg px-3 py-2 flex items-center justify-between transition-colors"
+            className="text-slate-300 hover:text-cyan-400 bg-slate-950/40 border border-slate-800/60 rounded-lg px-3 py-2 flex items-center justify-between transition-colors"
           >
             <span>🌐 VEX Official Site</span>
             <span className="text-slate-600 text-[10px]">↗</span>
           </a>
           <Link
             href="/team"
-            className="text-slate-300 hover:text-emerald-400 bg-slate-950/40 border border-slate-800/60 rounded-lg px-3 py-2 flex items-center justify-between transition-colors"
+            className="text-slate-300 hover:text-cyan-400 bg-slate-950/40 border border-slate-800/60 rounded-lg px-3 py-2 flex items-center justify-between transition-colors"
           >
             <span>👥 Team Hub</span>
             <span className="text-slate-600 text-[10px]">→</span>

@@ -97,6 +97,17 @@ export default function ScoutingPage() {
                     console.error("Error loading competitions:", err);
                 }
             } else {
+                if (user?.isGuest) {
+                    try {
+                        const savedTeams = sessionStorage.getItem("vex_guest_teams");
+                        setUserTeams(savedTeams ? JSON.parse(savedTeams) : []);
+                    } catch (error) {
+                        console.error("Error loading guest teams for scouting:", error);
+                        setUserTeams([]);
+                    }
+                } else {
+                    setUserTeams([]);
+                }
                 let saved;
                 if (user?.isGuest) {
                     saved = sessionStorage.getItem("vex_guest_competitions");
@@ -152,9 +163,9 @@ export default function ScoutingPage() {
         setTourCreatedCompetitionId(id);
         if (!newComp.teamId) delete newComp.teamId;
 
-        setCompetitions([...competitions, newComp]);
+        setCompetitions((current) => [newComp, ...current]);
         setShowForm(false);
-        if (user && db) {
+        if (user && !user.isGuest && db) {
             try {
                 await setDoc(doc(db, "competitions", id), { ...newComp, userId: user.uid });
             } catch (err) {
@@ -175,7 +186,7 @@ export default function ScoutingPage() {
         if (selectedCompetitionId === id) {
             setSelectedCompetitionId(null);
         }
-        if (user && db) {
+        if (user && !user.isGuest && db) {
             try {
                 await deleteDoc(doc(db, "competitions", id));
             } catch (err) {
@@ -195,7 +206,7 @@ export default function ScoutingPage() {
             )
         );
 
-        if (user && db) {
+        if (user && !user.isGuest && db) {
             const compToSave = {
                 ...updatedComp,
                 userId: user.uid,
@@ -225,7 +236,7 @@ export default function ScoutingPage() {
             )
         );
 
-        if (user && db) {
+        if (user && !user.isGuest && db) {
             try {
                 const compToSave = {
                     ...updatedComp,
