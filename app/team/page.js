@@ -212,12 +212,6 @@ export default function TeamHubPage() {
         </div>
       </div>
 
-      {user.isGuest && (
-        <p className="mb-6 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
-          Guest preview: workspaces are temporary and will be deleted when you leave guest mode. Sign in to keep and share a workspace.
-        </p>
-      )}
-
       {teams.length === 0 ? (
         <div className="bg-slate-900/50 border border-slate-800 rounded-3xl p-12 text-center">
           <div className="text-5xl mb-6">👥</div>

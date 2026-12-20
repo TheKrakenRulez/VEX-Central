@@ -85,55 +85,55 @@ export function generateCoachComment(myTeam, partner, gameMode) {
 
   // Auton synergy / gap fill reasons
   if (myTeam.hasAuton !== "yes" && partner.hasAuton === "yes") {
-    comments.push(`Pick this team to cover your autonomous weaknesses (they have a consistent ${partner.autonConsistency || 0}% auton routine scoring ${partner.autonPoints || 0} pts).`);
+    comments.push(`Good pick if you need an auton partner — they run a ${partner.autonConsistency || 0}% consistent auton worth about ${partner.autonPoints || 0} pts.`);
   } else if (myTeam.hasAuton === "yes" && partner.hasAuton === "yes") {
-    comments.push(`Excellent auton pairing - both alliances can coordinate autonomous routines for maximum auton bonus.`);
+    comments.push("Both teams have auton, so you can coordinate routines for the auton bonus.");
   }
 
   // Drivetrain Speed reasons
   if (myTeam.drivetrainSpeed === "fast" && partner.drivetrainSpeed === "fast") {
-    comments.push("High-speed pacing: Both teams have fast drivetrains, enabling a highly mobile, aggressive playstyle on the field.");
+    comments.push("Both teams have fast drivetrains, making it easy to move across the field and play fast.");
   } else if (partner.drivetrainSpeed === "fast") {
-    comments.push("Their fast drivetrain offers superb field mobility to escape defense and lock down position.");
+    comments.push("Their fast drivetrain helps them move quickly and get around defense.");
   } else if (partner.drivetrainSpeed === "slow") {
-    comments.push("While their drivetrain is slower, they compensate with high scoring consistency.");
+    comments.push("They have a slower drivetrain, so they rely more on steady scoring.");
   }
 
   // Matchloader Intake reasons
   if (partner.hasMatchloaderIntake === "yes") {
-    const speedText = partner.matchloaderSpeed ? `${partner.matchloaderSpeed} speed` : "capable";
-    comments.push(`Equipped with a ${speedText} matchloader intake, they excel at clearing blocks from the tall ball stack quickly.`);
+    const speedText = partner.matchloaderSpeed ? `${partner.matchloaderSpeed} speed` : "reliable";
+    comments.push(`They have a ${speedText} matchloader intake to clear blocks quickly.`);
   }
 
   // Scoring Speed reasons
   if (partner.scoringSpeed === "fast") {
-    comments.push("Their rapid scoring speed ensures high cycle rates and puts continuous scoring pressure on opponents.");
+    comments.push("They score fast, which keeps the pressure on the other alliance.");
   }
 
   // Strategy synergy reasons
   if (myTeam.primaryStrategy === "offense" && partner.primaryStrategy === "defense") {
-    comments.push("Synergy: You are offensive-focused while they are defensive, allowing them to control opponents while you dominate the scoring zones.");
+    comments.push("Good fit: you focus on scoring while they play defense against the other alliance.");
   } else if (myTeam.primaryStrategy === "offense" && partner.primaryStrategy === "balanced") {
-    comments.push("Synergy: You play offense; they play balanced, which gives you the flexibility to adapt defense or double down on scoring.");
+    comments.push("Good fit: you play offense and they play balanced, so you can adjust as needed.");
   } else if (myTeam.primaryStrategy === "defense" && partner.primaryStrategy === "offense") {
-    comments.push("Synergy: You anchor the defense while this partner scores at high speeds.");
+    comments.push("Good fit: you play defense while they focus on fast scoring.");
   } else if (myTeam.primaryStrategy === "balanced" && partner.primaryStrategy === "balanced") {
-    comments.push("Flexible strategy: Both teams are balanced and can dynamically switch roles mid-match.");
+    comments.push("Both teams are balanced, so either of you can switch roles mid-match.");
   }
 
   // End-game parking reasons
   if (partner.doubleParking === "yes") {
-    comments.push("Their double-parking capability makes them a highly valuable end-game alliance partner.");
+    comments.push("They can double park for extra end-game points.");
   } else if (partner.singleParking === "yes") {
-    comments.push("Capable of single parking to lock in end-game points.");
+    comments.push("They can single park at the end of the match.");
   }
 
   // De-scoring reasons
   if (partner.deScoring === "yes") {
-    comments.push("Equipped with de-scoring capability to deny opposing alliance points.");
+    comments.push("They can de-score to take points away from the other alliance.");
   }
 
-  return comments.length > 0 ? comments.join(" ") : "Solid overall stats and consistent game play.";
+  return comments.length > 0 ? comments.join(" ") : "Solid overall stats and reliable play.";
 }
 
 export function generateOverrideCoachComment(myTeam, partner) {
@@ -141,29 +141,29 @@ export function generateOverrideCoachComment(myTeam, partner) {
   const comments = [];
 
   if (myTeam.hasAuton !== "yes" && partner.hasAuton === "yes") {
-    comments.push(`Covers auton gaps with a consistent ${partner.autonConsistency || 0}% routine scoring ${partner.autonPoints || 0} pts.`);
+    comments.push(`Covers your auton gap with a ${partner.autonConsistency || 0}% consistent routine worth about ${partner.autonPoints || 0} pts.`);
   } else if (myTeam.hasAuton === "yes" && partner.hasAuton === "yes") {
-    comments.push("Dual-auton advantage: Both alliances can run complementary autonomous routines.");
+    comments.push("Both teams have auton, so you can run matching routines.");
   }
 
   if (partner.hasToggleAbility === "yes") {
-    comments.push("Toggle mastery: Equipped to activate wall rectangle multipliers for strategic score boosts.");
+    comments.push("Can use wall toggles for extra bonus points.");
   }
 
   if (partner.canFlipBlocks === "yes" || partner.canFlipCups === "yes") {
     const flipDetails = [];
     if (partner.canFlipBlocks === "yes") flipDetails.push("blocks");
     if (partner.canFlipCups === "yes") flipDetails.push("cups");
-    comments.push(`Flip capability: Can invert ${flipDetails.join(" and ")} on goals to change point ownership.`);
+    comments.push(`Can flip ${flipDetails.join(" and ")} on goals to switch points your way.`);
   }
 
   if (partner.blockScoringSpeed === "fast" || partner.cupScoringSpeed === "fast") {
-    comments.push("Fast cycle times on Override scoring elements.");
+    comments.push("Fast scoring speed on Override game elements.");
   }
 
   if (myTeam.primaryStrategy === "offense" && partner.primaryStrategy === "defense") {
-    comments.push("Synergy: Offense + Defense combo allowing control of wall toggles while scoring goals.");
+    comments.push("Good fit: you focus on scoring while they defend and control wall toggles.");
   }
 
-  return comments.length > 0 ? comments.join(" ") : "Strong overall Override game capabilities.";
+  return comments.length > 0 ? comments.join(" ") : "Strong overall Override capabilities.";
 }

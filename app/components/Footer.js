@@ -1,10 +1,71 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useAuth } from "@/context/AuthContext";
+
+const FEEDBACK_CATEGORIES = [
+  "Bug Report",
+  "Feature Request",
+  "General Feedback",
+  "Other",
+];
 
 export default function Footer() {
+  const { user, isGuest } = useAuth() || {};
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [category, setCategory] = useState("General Feedback");
+  const [message, setMessage] = useState("");
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+
+  const openFeedback = () => {
+    setError("");
+    setSubmitted(false);
+    setEmail(!isGuest && user?.email ? user.email : "");
+    setFeedbackOpen(true);
+  };
+
+  const closeFeedback = () => {
+    setFeedbackOpen(false);
+    setError("");
+    setSubmitted(false);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const trimmedMessage = message.trim();
+    if (!trimmedMessage) {
+      setError("Please type your feedback before submitting.");
+      return;
+    }
+
+    const payload = {
+      category,
+      message: trimmedMessage,
+      email: email.trim(),
+    };
+
+    // Show confirmation immediately and let the request finish in the background
+    setError("");
+    setSubmitted(true);
+    setMessage("");
+    setCategory("General Feedback");
+
+    fetch("/api/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).catch((err) => {
+      console.error("Feedback submit error:", err);
+    });
+  };
+
   return (
+    <>
     <footer className="w-full bg-slate-950 border-t border-slate-800/80 text-slate-400 py-10 px-4 md:px-8 mt-auto">
       <div className="max-w-6xl mx-auto flex flex-col gap-8">
         {/* Top Grid: Info + Quick Nav + Tech Stack */}
@@ -74,6 +135,15 @@ export default function Footer() {
               <span className="text-[10px] text-emerald-400 font-bold ml-auto">↗</span>
             </a>
 
+            <button
+              type="button"
+              onClick={openFeedback}
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-200 hover:border-blue-500/50 hover:bg-slate-800 transition-all shadow-sm"
+            >
+              <span>💬</span>
+              <span>Send Feedback</span>
+            </button>
+
             {/* Subtle Tech Stack Nod */}
             <p className="text-[11px] font-mono text-slate-500">
               Built with <span className="text-slate-300">Next.js</span>, <span className="text-slate-300">Tailwind CSS</span>, and <span className="text-slate-300">Firebase</span>.
@@ -88,5 +158,126 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+
+    {feedbackOpen && (
+      <div
+        className="fixed inset-0 z-[130] flex items-center justify-center bg-slate-950/70 backdrop-blur-md p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="feedback-modal-title"
+        onClick={closeFeedback}
+      >
+        <div
+          className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <h2 id="feedback-modal-title" className="text-lg font-black font-mono text-white">
+                Send Feedback
+              </h2>
+              <p className="mt-1 text-xs text-slate-400">
+                Found a bug or have an idea? Let us know.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={closeFeedback}
+              aria-label="Close feedback modal"
+              className="rounded-lg px-2 py-1 text-sm text-slate-400 hover:bg-slate-800 hover:text-white transition-colors"
+            >
+              ✕
+            </button>
+          </div>
+
+          {submitted ? (
+            <div className="py-6 text-center space-y-4">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xl">
+                ✓
+              </div>
+              <p className="text-sm font-mono text-white">
+                Thanks for your feedback! It&apos;s greatly appreciated.
+              </p>
+              <button
+                type="button"
+                onClick={closeFeedback}
+                className="rounded-lg bg-slate-800 hover:bg-slate-700 px-5 py-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-200 transition-colors"
+              >
+                Close
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">
+                  Category
+                </label>
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
+                >
+                  {FEEDBACK_CATEGORIES.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">
+                  Feedback
+                </label>
+                <textarea
+                  rows={4}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Share what happened or what we should improve..."
+                  className="w-full resize-none rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">
+                  Email <span className="text-slate-500 normal-case">(optional)</span>
+                </label>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500"
+                />
+              </div>
+
+              {error && (
+                <p className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs font-mono text-red-300">
+                  {error}
+                </p>
+              )}
+
+              <div className="flex justify-end gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={closeFeedback}
+                  className="rounded-lg px-4 py-2 text-xs font-mono text-slate-400 hover:text-white transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={!message.trim()}
+                  className="rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 px-5 py-2 text-xs font-mono font-bold uppercase tracking-wider text-white transition-colors"
+                >
+                  Submit
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+    )}
+    </>
   );
 }

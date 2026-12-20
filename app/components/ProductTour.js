@@ -153,6 +153,14 @@ export default function ProductTour() {
     return () => cancelAnimationFrame(frameId);
   }, []);
 
+  useEffect(() => {
+    const handleExternalFinish = () => {
+      setTourState(null);
+    };
+    window.addEventListener("vex-tour:finished", handleExternalFinish);
+    return () => window.removeEventListener("vex-tour:finished", handleExternalFinish);
+  }, []);
+
   const stage = tourState?.mode === "tour" ? tourState.stage : null;
   const step = stage ? TOUR_STEPS[stage] : null;
   const targets = isGuest && stage === "workspace"
@@ -348,7 +356,7 @@ export default function ProductTour() {
     return (
       <section
         aria-labelledby="product-tour-title"
-        className="fixed bottom-4 right-4 z-[101] w-[calc(100%-2rem)] max-w-md rounded-2xl border-2 border-cyan-400 bg-slate-950/95 p-6 text-slate-100 shadow-[0_0_28px_rgba(34,211,238,0.3)] backdrop-blur-md"
+        className="fixed bottom-4 right-4 z-[101] w-[calc(100%-2rem)] max-w-md rounded-2xl border border-slate-700/90 bg-slate-950/95 p-6 text-slate-100 shadow-2xl shadow-slate-950/70 ring-1 ring-blue-500/20 backdrop-blur-md"
         role="dialog"
       >
         <p className="mb-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-blue-300">
@@ -384,7 +392,7 @@ export default function ProductTour() {
   return (
     <section
       aria-labelledby="product-tour-title"
-      className="fixed z-[101] w-[calc(100%-2rem)] rounded-2xl border-2 border-cyan-400 bg-slate-950/95 p-4 text-slate-100 shadow-[0_0_28px_rgba(34,211,238,0.3)] backdrop-blur-md sm:w-[336px]"
+      className="fixed z-[101] w-[calc(100%-2rem)] rounded-2xl border border-slate-700/90 bg-slate-950/95 p-4 text-slate-100 shadow-2xl shadow-slate-950/70 ring-1 ring-blue-500/20 backdrop-blur-md sm:w-[336px]"
       role="status"
       style={position ?? { right: 20, bottom: 20, width: 336 }}
     >

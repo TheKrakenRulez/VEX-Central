@@ -26,9 +26,9 @@ body {
 }
 
 .vex-tour-highlight {
-  outline: 3px solid #22d3ee;
+  outline: 2px solid rgb(96 165 250 / 70%);
   outline-offset: 3px;
-  box-shadow: inset 0 0 0 2px rgb(34 211 238 / 30%), 0 0 18px rgb(34 211 238 / 35%);
+  box-shadow: 0 0 0 4px rgb(59 130 246 / 14%);
 }
 
 @media (prefers-reduced-motion: reduce) {

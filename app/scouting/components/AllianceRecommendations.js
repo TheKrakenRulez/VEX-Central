@@ -107,7 +107,7 @@ export default function AllianceRecommendations({ myTeam, allTeams, gameMode = "
             </span>
           </div>
           <p className="text-slate-400 text-sm font-mono mt-1">
-            Analyzing {candidates.length} candidate teams for optimal synergy with Team {myTeam.teamNumber}
+            Comparing {candidates.length} {candidates.length === 1 ? "team" : "teams"} with Team {myTeam.teamNumber}
           </p>
         </div>
         <button
@@ -134,7 +134,7 @@ export default function AllianceRecommendations({ myTeam, allTeams, gameMode = "
             </button>
           </h3>
           <p className="text-slate-400 mb-4 leading-relaxed">
-            Our Match Scout algorithm scores candidate teams on compatibility out of 100 points based on your team&apos;s metrics:
+            Match Scout scores each team out of 100 based on how well they pair with your team:
           </p>
 
           {isOverride ? (
@@ -177,7 +177,7 @@ export default function AllianceRecommendations({ myTeam, allTeams, gameMode = "
                   <span>5. Toggle Ability</span>
                   <span className="text-purple-400">10 pts</span>
                 </div>
-                <p className="text-slate-500 text-[11px]">Activates strategic scoring advantages in wall zone</p>
+                <p className="text-slate-500 text-[11px]">Can activate wall zone toggles for bonus points</p>
               </div>
 
               <div className="p-3 bg-slate-900/40 border border-slate-800/50 rounded-lg">
@@ -193,7 +193,7 @@ export default function AllianceRecommendations({ myTeam, allTeams, gameMode = "
                   <span>7. Strategy Synergy</span>
                   <span className="text-purple-400">Max 15 pts</span>
                 </div>
-                <p className="text-slate-500 text-[11px]">Awarded for optimal strategy combination</p>
+                <p className="text-slate-500 text-[11px]">Bonus when your playstyles work well together</p>
               </div>
 
               <div className="p-3 bg-slate-900/40 border border-slate-800/50 rounded-lg">
@@ -260,7 +260,7 @@ export default function AllianceRecommendations({ myTeam, allTeams, gameMode = "
                   <span>7. Strategy Synergy</span>
                   <span className="text-cyan-400">Max 15 pts</span>
                 </div>
-                <p className="text-slate-500 text-[11px]">Awarded for optimal strategy combination</p>
+                <p className="text-slate-500 text-[11px]">Bonus when your playstyles work well together</p>
               </div>
 
               <div className="p-3 bg-slate-900/40 border border-slate-800/50 rounded-lg">
@@ -312,7 +312,7 @@ export default function AllianceRecommendations({ myTeam, allTeams, gameMode = "
           {/* Recommendations list */}
           {topRecommendations.length === 0 ? (
             <div className="text-center py-12 text-slate-500 font-mono text-sm border border-dashed border-slate-800 rounded-lg bg-slate-950/20">
-              No matching candidates found. Try loosening your must-have filters.
+              No teams match your filters. Try turning a few off.
             </div>
           ) : (
             <div className="space-y-6">

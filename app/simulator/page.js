@@ -186,7 +186,22 @@ export default function Home() {
 
   useEffect(() => {
     if (user === undefined) return; // wait for auth to initialize
-    if (!user || !db || user.isGuest) {
+    if (!user) {
+      setSavedScripts([]);
+      return;
+    }
+    if (user.isGuest) {
+      try {
+        const stored = sessionStorage.getItem("vex_guest_scripts");
+        const parsed = stored ? JSON.parse(stored) : [];
+        setSavedScripts(Array.isArray(parsed) ? parsed : []);
+      } catch (error) {
+        console.error("Error loading guest scripts:", error);
+        setSavedScripts([]);
+      }
+      return;
+    }
+    if (!db) {
       setSavedScripts([]);
       return;
     }
@@ -219,12 +234,31 @@ export default function Home() {
       alert("Please log in to save scripts.");
       return;
     }
-    if (user.isGuest) {
-      alert("Guest preview mode: this script will not be saved. Sign in to save your work permanently.");
-      return;
-    }
     if (!saveName.trim()) {
       alert("Please provide a name for the script.");
+      return;
+    }
+    const targetMode = savedScriptTab || gameMode;
+    if (user.isGuest) {
+      const newScript = {
+        id: `guest-script-${Date.now()}`,
+        name: saveName.trim(),
+        code: codeText,
+        alliance,
+        gameMode: targetMode,
+        robotState,
+        isGuestPreview: true,
+        createdAtMs: Date.now(),
+      };
+      const updated = [newScript, ...savedScripts];
+      try {
+        sessionStorage.setItem("vex_guest_scripts", JSON.stringify(updated));
+      } catch (error) {
+        console.error("Error saving guest script:", error);
+      }
+      setSavedScripts(updated);
+      setActiveScript(newScript);
+      setSaveName("");
       return;
     }
     if (!db) {
@@ -233,7 +267,6 @@ export default function Home() {
     }
     setIsSaving(true);
     try {
-      const targetMode = savedScriptTab || gameMode;
       const docRef = await addDoc(collection(db, "scripts"), {
         userId: user.uid,
         name: saveName.trim(),
@@ -257,6 +290,17 @@ export default function Home() {
   const deleteScript = async (id, e) => {
     e.stopPropagation();
     if (!confirm("Are you sure you want to delete this script?")) return;
+    if (user?.isGuest) {
+      const updated = savedScripts.filter(s => s.id !== id);
+      try {
+        sessionStorage.setItem("vex_guest_scripts", JSON.stringify(updated));
+      } catch (error) {
+        console.error("Error deleting guest script:", error);
+      }
+      setSavedScripts(updated);
+      if (activeScript?.id === id) setActiveScript(null);
+      return;
+    }
     try {
       await deleteDoc(doc(db, "scripts", id));
       setSavedScripts(savedScripts.filter(s => s.id !== id));
@@ -275,6 +319,17 @@ export default function Home() {
   const saveEdit = async (id, e) => {
     e.stopPropagation();
     if (!editName.trim()) {
+      setEditingId(null);
+      return;
+    }
+    if (user?.isGuest) {
+      const updated = savedScripts.map(s => s.id === id ? { ...s, name: editName.trim() } : s);
+      try {
+        sessionStorage.setItem("vex_guest_scripts", JSON.stringify(updated));
+      } catch (error) {
+        console.error("Error renaming guest script:", error);
+      }
+      setSavedScripts(updated);
       setEditingId(null);
       return;
     }

@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import ClientLayout from "./ClientLayout";
 import "./globals.css";
 
@@ -21,6 +22,7 @@ export default function RootLayout({ children }) {
         <ClientLayout>
           {children}
         </ClientLayout>
+        <Analytics />
       </body>
     </html>
   );
